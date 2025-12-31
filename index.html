@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Happy New Year 2026 💕</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg1: #0a0a18;
+            --bg2: #1a0826;
+            --pink: #ff6bac;
+            --magenta: #e040a0;
+            --cyan: #60f0ff;
+            --gold: #ffd166;
+            --white: #f8f9ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Outfit', system-ui, sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(ellipse 1400px 900px at 20% 15%, rgba(255, 107, 172, .18), transparent 55%),
+                radial-gradient(ellipse 1200px 800px at 80% 25%, rgba(96, 240, 255, .12), transparent 55%),
+                radial-gradient(ellipse 1000px 700px at 50% 85%, rgba(255, 209, 102, .08), transparent 60%),
+                linear-gradient(160deg, var(--bg1), var(--bg2));
+            min-height: 100vh;
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: .25;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* Floating hearts */
+        .hearts-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-heart {
+            position: absolute;
+            animation: floatUp 7s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: .7;
+            }
+
+            90% {
+                opacity: .7;
+            }
+
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti */
+        .confetti-layer {
+            position: fixed;
+            inset: -10vh -5vw;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .6s ease;
+            z-index: 200;
+        }
+
+        .confetti-layer.on {
+            opacity: 1;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 16px;
+            border-radius: 3px;
+            animation: confettiFall var(--dur) linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-30vh) rotate(var(--rot));
+            }
+
+            100% {
+                transform: translateY(120vh) translateX(var(--dx)) rotate(calc(var(--rot) + 300deg));
+            }
+        }
+
+        /* Main wrapper */
+        .main-wrap {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        /* Glass card */
+        .card {
+            width: min(960px, 94vw);
+            border-radius: 32px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .04));
+            border: 1px solid rgba(255, 255, 255, .12);
+            box-shadow: 0 30px 100px rgba(0, 0, 0, .5);
+            backdrop-filter: blur(16px);
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, .2);
+            border: 1px solid rgba(255, 255, 255, .1);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff, var(--pink));
+            box-shadow: 0 0 14px var(--pink);
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .hint-text {
+            font-size: 13px;
+            opacity: .85;
+            text-align: right;
+        }
+
+        .hint-text b {
+            color: var(--gold);
+        }
+
+        /* Stage */
+        .stage {
+            height: 440px;
+            margin: 20px;
+            border-radius: 24px;
+            background: rgba(0, 0, 0, .12);
+            border: 1px solid rgba(255, 255, 255, .08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Year display */
+        .year-display {
+            position: absolute;
+            left: 50%;
+            top: 32%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(72px, 14vw, 160px);
+            font-weight: 800;
+            letter-spacing: 4px;
+            user-select: none;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .year-digit {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .6));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 16px 30px rgba(0, 0, 0, .4));
+        }
+
+        .year-sub {
+            font-family: 'Dancing Script', cursive;
+            font-size: 16px;
+            opacity: .7;
+            margin-left: 8px;
+            transform: translateY(-12px);
+        }
+
+        /* Digit animations */
+        .digit-five.grabbed {
+            animation: wobble .3s ease-in-out infinite alternate;
+            filter: drop-shadow(0 16px 30px rgba(0, 0, 0, .5)) drop-shadow(0 0 30px var(--gold));
+        }
+
+        @keyframes wobble {
+            from {
+                transform: rotate(-3deg);
+            }
+
+            to {
+                transform: rotate(3deg);
+            }
+        }
+
+        .digit-five.fade-out {
+            opacity: 0;
+            transform: translateY(20px) scale(.9);
+            transition: all .35s ease;
+        }
+
+        .digit-five.fade-in {
+            animation: popIn .5s cubic-bezier(.2, .9, .3, 1.2) forwards;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Robot hand */
+        .robot-hand {
+            position: absolute;
+            width: 380px;
+            height: 220px;
+            left: -45%;
+            top: 45%;
+            transform: translateY(-50%);
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .5));
+            transition: opacity .5s ease;
+        }
+
+        .robot-hand.visible {
+            opacity: 1;
+        }
+
+        .hand-arm {
+            position: absolute;
+            left: 0;
+            top: 85px;
+            width: 200px;
+            height: 55px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 107, 172, .35), rgba(255, 107, 172, .15));
+            border: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        .pookie-heart {
+            position: absolute;
+            left: 25px;
+            top: 95px;
+            width: 32px;
+            height: 32px;
+            transform: translateY(-50%) rotate(45deg);
+            background: linear-gradient(135deg, var(--pink), var(--magenta));
+            border-radius: 8px;
+            box-shadow: 0 0 25px var(--pink);
+            animation: heartPulse 1.2s ease-in-out infinite;
+        }
+
+        .pookie-heart::before,
+        .pookie-heart::after {
+            content: '';
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .pookie-heart::before {
+            top: -16px;
+            left: 0;
+        }
+
+        .pookie-heart::after {
+            top: 0;
+            left: -16px;
+        }
+
+        @keyframes heartPulse {
+
+            0%,
+            100% {
+                transform: translateY(-50%) rotate(45deg) scale(1);
+            }
+
+            50% {
+                transform: translateY(-50%) rotate(45deg) scale(1.1);
+            }
+        }
+
+        .hand-palm {
+            position: absolute;
+            left: 165px;
+            top: 70px;
+            width: 130px;
+            height: 100px;
+            border-radius: 26px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, .08));
+            border: 1px solid rgba(255, 255, 255, .15);
+        }
+
+        .hand-finger {
+            position: absolute;
+            width: 52px;
+            height: 20px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08));
+            border: 1px solid rgba(255, 255, 255, .12);
+        }
+
+        .hand-finger::after {
+            content: '';
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .finger-1 {
+            left: 265px;
+            top: 60px;
+            transform: rotate(14deg);
+        }
+
+        .finger-2 {
+            left: 275px;
+            top: 82px;
+            transform: rotate(6deg);
+        }
+
+        .finger-3 {
+            left: 275px;
+            top: 104px;
+            transform: rotate(-2deg);
+        }
+
+        .finger-thumb {
+            left: 220px;
+            top: 125px;
+            width: 58px;
+            transform: rotate(-30deg);
+        }
+
+        /* Hand animations */
+        .robot-hand.move-in {
+            animation: handMoveIn 1.1s cubic-bezier(.2, .9, .2, 1) forwards;
+        }
+
+        .robot-hand.grab {
+            animation: handGrab .5s ease-in-out forwards;
+        }
+
+        .robot-hand.lift {
+            animation: handLift .8s cubic-bezier(.2, .9, .2, 1) forwards;
+        }
+
+        .robot-hand.place {
+            animation: handPlace 1s cubic-bezier(.2, .9, .2, 1) forwards;
+        }
+
+        .robot-hand.exit {
+            animation: handExit 1s ease forwards;
+        }
+
+        @keyframes handMoveIn {
+            from {
+                left: -45%;
+            }
+
+            to {
+                left: 20%;
+            }
+        }
+
+        @keyframes handGrab {
+            from {
+                left: 20%;
+            }
+
+            to {
+                left: 26%;
+            }
+        }
+
+        @keyframes handLift {
+            from {
+                left: 26%;
+                top: 45%;
+            }
+
+            to {
+                left: 26%;
+                top: 32%;
+            }
+        }
+
+        @keyframes handPlace {
+            0% {
+                left: 26%;
+                top: 32%;
+            }
+
+            50% {
+                left: 18%;
+                top: 32%;
+            }
+
+            100% {
+                left: 18%;
+                top: 45%;
+            }
+        }
+
+        @keyframes handExit {
+            from {
+                left: 18%;
+                top: 45%;
+            }
+
+            to {
+                left: -50%;
+                top: 45%;
+            }
+        }
+
+        /* Gift box - REDESIGNED */
+        .gift-wrap {
+            position: absolute;
+            left: 50%;
+            top: 72%;
+            transform: translate(-50%, -50%) scale(.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: all .6s cubic-bezier(.2, .9, .2, 1);
+            filter: drop-shadow(0 24px 50px rgba(0, 0, 0, .5));
+        }
+
+        .gift-wrap.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: auto;
+        }
+
+        .gift-box {
+            width: 180px;
+            height: 150px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(255, 107, 172, .4), rgba(224, 64, 160, .3));
+            border: 2px solid rgba(255, 255, 255, .2);
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.02);
+        }
+
+        .gift-box:active {
+            transform: scale(.98);
+        }
+
+        .gift-box.shake {
+            animation: giftShake .4s ease;
+        }
+
+        @keyframes giftShake {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(-3deg);
+            }
+
+            75% {
+                transform: rotate(3deg);
+            }
+        }
+
+        .gift-ribbon-v,
+        .gift-ribbon-h {
+            position: absolute;
+            background: linear-gradient(180deg, var(--gold), rgba(255, 209, 102, .7));
+            box-shadow: 0 0 20px rgba(255, 209, 102, .4);
+            z-index: 2;
+        }
+
+        .gift-ribbon-v {
+            width: 20px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .gift-ribbon-h {
+            height: 20px;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 4px;
+        }
+
+        .gift-lid {
+            position: absolute;
+            left: -6px;
+            top: -8px;
+            width: calc(100% + 12px);
+            height: 50px;
+            border-radius: 18px 18px 10px 10px;
+            background: linear-gradient(145deg, rgba(255, 107, 172, .5), rgba(224, 64, 160, .4));
+            border: 2px solid rgba(255, 255, 255, .2);
+            transform-origin: 30% 100%;
+            transition: transform 1s cubic-bezier(.2, .9, .2, 1);
+            z-index: 5;
+        }
+
+        .gift-lid .gift-ribbon-v {
+            height: 100%;
+        }
+
+        .gift-lid .gift-ribbon-h {
+            top: 50%;
+        }
+
+        .gift-box.opened .gift-lid {
+            transform: rotateX(-120deg) translateY(-30px);
+        }
+
+        .gift-bow {
+            position: absolute;
+            left: 50%;
+            top: -15px;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 50px;
+            z-index: 10;
+        }
+
+        .gift-bow::before,
+        .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 32px;
+            height: 26px;
+            border-radius: 50% 50% 50% 0;
+            background: linear-gradient(180deg, var(--pink), var(--magenta));
+            box-shadow: 0 0 18px var(--pink);
+            top: 10px;
+        }
+
+        .gift-bow::before {
+            left: 2px;
+            transform: rotate(-15deg);
+        }
+
+        .gift-bow::after {
+            right: 2px;
+            transform: rotate(15deg) scaleX(-1);
+        }
+
+        .gift-bow-knot {
+            position: absolute;
+            left: 50%;
+            top: 16px;
+            width: 16px;
+            height: 16px;
+            transform: translateX(-50%);
+            border-radius: 6px;
+            background: linear-gradient(180deg, var(--pink), var(--magenta));
+            box-shadow: 0 0 12px var(--pink);
+            z-index: 3;
+        }
+
+        /* Tap counter display */
+        .tap-counter {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: .9;
+        }
+
+        .tap-counter b {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .tap-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .tap-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .2);
+            border: 1px solid rgba(255, 255, 255, .3);
+            transition: all .2s ease;
+        }
+
+        .tap-dot.filled {
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold);
+            transform: scale(1.1);
+        }
+
+        .tap-dot.current {
+            border-color: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+        }
+
+        /* Status message */
+        .status-msg {
+            position: absolute;
+            left: 50%;
+            top: 55%;
+            transform: translate(-50%, -50%);
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, .4);
+            border: 1px solid rgba(255, 255, 255, .15);
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity .3s ease;
+            white-space: nowrap;
+            z-index: 50;
+        }
+
+        .status-msg.show {
+            opacity: 1;
+        }
+
+        .status-msg.success {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .status-msg.error {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        /* Message scroll */
+        .message-scroll {
+            position: absolute;
+            left: 50%;
+            top: 52%;
+            transform: translate(-50%, -50%) scale(.92);
+            width: min(520px, 86vw);
+            opacity: 0;
+            pointer-events: none;
+            transition: all .8s cubic-bezier(.2, .9, .2, 1);
+            filter: drop-shadow(0 28px 60px rgba(0, 0, 0, .6));
+            z-index: 100;
+        }
+
+        .message-scroll.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: auto;
+        }
+
+        .scroll-paper {
+            border-radius: 24px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .8));
+            color: #1a1428;
+            padding: 28px;
+            border: 1px solid rgba(0, 0, 0, .06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-paper::before {
+            content: '';
+            position: absolute;
+            inset: -50px;
+            background:
+                radial-gradient(ellipse 200px 120px at 25% 25%, rgba(255, 107, 172, .2), transparent 55%),
+                radial-gradient(ellipse 200px 120px at 75% 70%, rgba(96, 240, 255, .15), transparent 55%);
+            filter: blur(10px);
+        }
+
+        .scroll-inner {
+            position: relative;
+            padding: 20px;
+            border-radius: 18px;
+            border: 1.5px dashed rgba(0, 0, 0, .12);
+            background: rgba(255, 255, 255, .6);
+        }
+
+        .scroll-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(26px, 5vw, 36px);
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            color: var(--magenta);
+            text-align: center;
+        }
+
+        .scroll-lines {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(18px, 3.5vw, 22px);
+            line-height: 1.7;
+            text-align: center;
+            margin: 0;
+        }
+
+        .scroll-hearts {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 28px;
+            animation: heartBeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .scroll-signature {
+            margin-top: 18px;
+            font-size: 13px;
+            text-align: center;
+            opacity: .65;
+        }
+
+        /* Footer */
+        .card-footer {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            font-size: 12px;
+            opacity: .75;
+        }
+
+        .replay-btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(0, 0, 0, .2);
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .replay-btn:hover {
+            background: rgba(0, 0, 0, .3);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="hearts-layer" id="heartsLayer"></div>
+    <div class="confetti-layer" id="confettiLayer"></div>
+
+    <div class="main-wrap">
+        <div class="card">
+            <div class="header">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    Pookie Hand Delivery ✨
+                </div>
+                <div class="hint-text">
+                    Tap the gift <b>8 times</b> total!<br>
+                    <small>Pattern: 1 → pause → 4 → 3</small>
+                </div>
+            </div>
+
+            <div class="stage">
+                <div class="year-display" id="yearDisplay">
+                    <span class="year-digit">2</span>
+                    <span class="year-digit">0</span>
+                    <span class="year-digit">2</span>
+                    <span class="year-digit digit-five" id="digitFive">5</span>
+                    <span class="year-sub">midnight magic ✨</span>
+                </div>
+
+                <div class="robot-hand" id="robotHand">
+                    <div class="hand-arm"></div>
+                    <div class="pookie-heart"></div>
+                    <div class="hand-palm"></div>
+                    <div class="hand-finger finger-1"></div>
+                    <div class="hand-finger finger-2"></div>
+                    <div class="hand-finger finger-3"></div>
+                    <div class="hand-finger finger-thumb"></div>
+                </div>
+
+                <div class="status-msg" id="statusMsg"></div>
+
+                <div class="gift-wrap" id="giftWrap">
+                    <div class="gift-box" id="giftBox">
+                        <div class="gift-lid">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                        </div>
+                        <div class="gift-ribbon-v"></div>
+                        <div class="gift-ribbon-h"></div>
+                        <div class="gift-bow">
+                            <div class="gift-bow-knot"></div>
+                        </div>
+                    </div>
+                    <div class="tap-counter">
+                        Taps: <b id="tapCount">0</b> / 8
+                        <div class="tap-dots" id="tapDots">
+                            <div class="tap-dot current" data-phase="1"></div>
+                            <div class="tap-dot" data-phase="2"></div>
+                            <div class="tap-dot" data-phase="2"></div>
+                            <div class="tap-dot" data-phase="2"></div>
+                            <div class="tap-dot" data-phase="2"></div>
+                            <div class="tap-dot" data-phase="3"></div>
+                            <div class="tap-dot" data-phase="3"></div>
+                            <div class="tap-dot" data-phase="3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-scroll" id="messageScroll">
+                    <div class="scroll-paper">
+                        <div class="scroll-inner">
+                            <h2 class="scroll-title">✨ Happy New Year, my love ✨</h2>
+                            <p class="scroll-lines">
+                                In every tomorrow, I choose you again.<br>
+                                If time keeps moving, let it move with us—<br>
+                                heart to heart, year to year.
+                            </p>
+                            <div class="scroll-hearts">💕💖💕</div>
+                            <div class="scroll-signature">— with all my love, forever yours</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <span>Tap in pattern: 1 tap, pause, 4 quick taps, 3 quick taps</span>
+                <button class="replay-btn" id="replayBtn">Replay ↻</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+
+        // Create stars
+        function initStars() {
+            const container = $('stars');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.cssText = `
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    width: ${Math.random() * 2.5 + 1}px;
+                    height: ${Math.random() * 2.5 + 1}px;
+                    animation-delay: ${Math.random() * 3}s;
+                `;
+                container.appendChild(star);
+            }
+        }
+
+        // Floating hearts
+        function initFloatingHearts() {
+            const container = $('heartsLayer');
+            const hearts = ['💕', '💖', '💗', '💝', '🩷', '❤️'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'float-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.cssText = `
+                    left: ${Math.random() * 100}%;
+                    font-size: ${14 + Math.random() * 12}px;
+                    animation-duration: ${5 + Math.random() * 3}s;
+                `;
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 600);
+        }
+
+        // Confetti
+        function initConfetti() {
+            const container = $('confettiLayer');
+            const colors = [
+                'linear-gradient(180deg, #ff6bac, #e040a0)',
+                'linear-gradient(180deg, #60f0ff, #ffd166)',
+                'linear-gradient(180deg, #ffd166, #ff6bac)'
+            ];
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.cssText = `
+                    left: ${Math.random() * 110 - 5}vw;
+                    top: ${-10 - Math.random() * 40}vh;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    --dur: ${2.5 + Math.random() * 3}s;
+                    --dx: ${(Math.random() * 150 - 75)}px;
+                    --rot: ${(Math.random() * 200 - 100)}deg;
+                    animation-delay: ${Math.random() * 2}s;
+                `;
+                container.appendChild(piece);
+            }
+        }
+
+        // Elements
+        const robotHand = $('robotHand');
+        const digitFive = $('digitFive');
+        const giftWrap = $('giftWrap');
+        const giftBox = $('giftBox');
+        const messageScroll = $('messageScroll');
+        const statusMsg = $('statusMsg');
+        const confettiLayer = $('confettiLayer');
+        const replayBtn = $('replayBtn');
+        const tapCountEl = $('tapCount');
+        const tapDots = document.querySelectorAll('.tap-dot');
+
+        let isRunning = false;
+
+        // Main animation
+        async function playSequence() {
+            if (isRunning) return;
+            isRunning = true;
+
+            // Reset
+            confettiLayer.classList.remove('on');
+            giftWrap.classList.remove('show');
+            giftBox.classList.remove('opened');
+            messageScroll.classList.remove('show');
+            digitFive.textContent = '5';
+            digitFive.className = 'year-digit digit-five';
+            robotHand.className = 'robot-hand visible';
+            resetTapState();
+
+            await wait(400);
+
+            // Hand moves in
+            robotHand.classList.add('move-in');
+            await wait(1100);
+
+            // Hand grabs
+            robotHand.classList.remove('move-in');
+            robotHand.classList.add('grab');
+            digitFive.classList.add('grabbed');
+            await wait(500);
+
+            // Lift
+            robotHand.classList.remove('grab');
+            robotHand.classList.add('lift');
+            await wait(600);
+
+            // Swap
+            digitFive.classList.add('fade-out');
+            await wait(300);
+            digitFive.textContent = '6';
+            digitFive.classList.remove('fade-out', 'grabbed');
+            digitFive.classList.add('fade-in');
+            await wait(500);
+            digitFive.classList.remove('fade-in');
+
+            // Place and exit
+            robotHand.classList.remove('lift');
+            robotHand.classList.add('place');
+            await wait(1000);
+            robotHand.classList.remove('place');
+            robotHand.classList.add('exit');
+            await wait(800);
+            robotHand.classList.remove('visible');
+
+            // Show gift
+            giftWrap.classList.add('show');
+            showStatus('🎁 Tap the gift! Pattern: 1 → 4 → 3', 'success');
+
+            isRunning = false;
+        }
+
+        // ============================================
+        // SIMPLIFIED TAP PATTERN LOGIC
+        // Pattern: 1 tap, wait (< 1 sec), 4 taps, 3 taps
+        // Total: 8 taps
+        // ============================================
+
+        const PATTERN = [1, 4, 3]; // Three phases
+        let currentPhase = 0;
+        let tapsInPhase = 0;
+        let totalTaps = 0;
+        let lastTapTime = 0;
+        let phaseTimeout = null;
+        let unlocked = false;
+
+        function resetTapState() {
+            currentPhase = 0;
+            tapsInPhase = 0;
+            totalTaps = 0;
+            lastTapTime = 0;
+            unlocked = false;
+            if (phaseTimeout) clearTimeout(phaseTimeout);
+            phaseTimeout = null;
+            updateTapUI();
+        }
+
+        function updateTapUI() {
+            tapCountEl.textContent = totalTaps;
+            tapDots.forEach((dot, i) => {
+                dot.classList.remove('filled', 'current');
+                if (i < totalTaps) {
+                    dot.classList.add('filled');
+                }
+                if (i === totalTaps) {
+                    dot.classList.add('current');
+                }
+            });
+        }
+
+        function showStatus(text, type) {
+            statusMsg.textContent = text;
+            statusMsg.className = `status-msg show ${type}`;
+            setTimeout(() => statusMsg.classList.remove('show'), 2000);
+        }
+
+        function handleTap() {
+            if (!giftWrap.classList.contains('show')) return;
+            if (unlocked) return;
+
+            const now = Date.now();
+
+            // Add shake effect
+            giftBox.classList.remove('shake');
+            void giftBox.offsetWidth; // Trigger reflow
+            giftBox.classList.add('shake');
+
+            // If too much time passed since last tap and we're mid-pattern, check if we should advance phase
+            if (lastTapTime > 0 && now - lastTapTime > 800) {
+                // Pause detected - check if current phase is complete
+                if (tapsInPhase === PATTERN[currentPhase]) {
+                    // Phase complete! Move to next
+                    currentPhase++;
+                    tapsInPhase = 0;
+                    if (currentPhase >= PATTERN.length) {
+                        // Should have already unlocked
+                        return;
+                    }
+                } else if (tapsInPhase > 0) {
+                    // Wrong number of taps in phase - reset
+                    showStatus(`❌ Wrong! Expected ${PATTERN[currentPhase]} taps, got ${tapsInPhase}`, 'error');
+                    resetTapState();
+                    return;
+                }
+            }
+
+            // If way too much time (> 2 seconds), just reset
+            if (lastTapTime > 0 && now - lastTapTime > 2000 && totalTaps > 0) {
+                showStatus('⏰ Too slow! Starting over...', 'error');
+                resetTapState();
+                return;
+            }
+
+            // Record this tap
+            lastTapTime = now;
+            tapsInPhase++;
+            totalTaps++;
+            updateTapUI();
+
+            // Cancel any pending phase check
+            if (phaseTimeout) clearTimeout(phaseTimeout);
+
+            // Check if we've over-tapped in this phase
+            if (tapsInPhase > PATTERN[currentPhase]) {
+                showStatus(`❌ Too many taps! Expected ${PATTERN[currentPhase]}`, 'error');
+                resetTapState();
+                return;
+            }
+
+            // Give feedback
+            const phaseName = ['1st', '2nd', '3rd'][currentPhase];
+            showStatus(`${phaseName} phase: ${tapsInPhase}/${PATTERN[currentPhase]} taps`, 'success');
+
+            // Check if all phases complete
+            if (totalTaps === 8 && currentPhase === 2 && tapsInPhase === 3) {
+                unlocked = true;
+                openGift();
+                return;
+            }
+
+            // Set timeout to advance phase after a short pause
+            phaseTimeout = setTimeout(() => {
+                if (tapsInPhase === PATTERN[currentPhase]) {
+                    currentPhase++;
+                    tapsInPhase = 0;
+                    if (currentPhase < PATTERN.length) {
+                        const nextNeeded = PATTERN[currentPhase];
+                        showStatus(`✓ Phase complete! Now tap ${nextNeeded} times`, 'success');
+                    }
+                }
+            }, 600);
+        }
+
+        async function openGift() {
+            showStatus('🎉 UNLOCKED!', 'success');
+            giftBox.classList.add('opened');
+            confettiLayer.classList.add('on');
+
+            await wait(800);
+            messageScroll.classList.add('show');
+        }
+
+        // Event listeners
+        giftBox.addEventListener('click', handleTap);
+        giftBox.addEventListener('touchstart', e => {
+            e.preventDefault();
+            handleTap();
+        }, { passive: false });
+
+        replayBtn.addEventListener('click', () => {
+            resetTapState();
+            playSequence();
+        });
+
+        // Initialize
+        initStars();
+        initFloatingHearts();
+        initConfetti();
+        playSequence();
+    </script>
+</body>
+
+</html>
